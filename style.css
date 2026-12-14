@@ -1,0 +1,48 @@
+* {
+  padding: 0;
+  margin: 0;
+  font-weight: bold;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+}
+
+#board {
+  margin: 10px 0 10px 0;
+  background-color: greenyellow;
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  grid-template-rows: repeat(3, 80px);
+  gap: 6px;
+  border-radius: 10px;
+}
+
+#restart-btn {
+  padding: 0.5rem;
+  background-color: tomato;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px black;
+}
