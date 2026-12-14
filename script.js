@@ -39,11 +39,12 @@ function createPlayer(name, marker) {
 }
 
 const GameController = (function () {
-  const player1 = createPlayer("Player 1", "X");
-  const player2 = createPlayer("Player 2", "O");
+  const player1 = createPlayer("First Player", "X");
+  const player2 = createPlayer("Second Player", "O");
 
   let isGameOver = false;
   let activePlayer = player1;
+  let gameStatus = `${player1.getName()}'s turn (${player1.getMarker()})`;
 
   const playRound = (index) => {
     if (isGameOver) return;
@@ -58,18 +59,21 @@ const GameController = (function () {
       if (checkWinner(board)) {
         isGameOver = true;
 
-        console.log(`${activePlayer.getName()} wins!`);
+        gameStatus = `${activePlayer.getName()} wins! 🎉 Click Restart.`;
       } else if (!board.includes("")) {
         isGameOver = true;
 
-        console.log(`It's a tie!`);
+        gameStatus = `It's a tie! Click Restart.`;
       } else {
         activePlayer = activePlayer === player1 ? player2 : player1;
+
+        gameStatus = `${activePlayer.getName()}'s turn (${activePlayer.getMarker()})`;
       }
     }
   };
 
   const getActivePlayer = () => activePlayer;
+  const getStatus = () => gameStatus;
 
   const winConditions = [
     [0, 1, 2],
@@ -93,6 +97,7 @@ const GameController = (function () {
 
   const resetGame = () => {
     Gameboard.reset();
+    gameStatus = `${player1.getName()}'s turn (${player1.getMarker()})`;
     activePlayer = player1;
     isGameOver = false;
   };
@@ -101,5 +106,43 @@ const GameController = (function () {
     playRound,
     getActivePlayer,
     resetGame,
+    getStatus,
   };
+})();
+
+const DisplayController = (function () {
+  const boardDiv = document.querySelector("#board");
+  const statusDiv = document.querySelector("#status");
+  const restartBtn = document.querySelector("#restart-btn");
+
+  const render = () => {
+    boardDiv.innerHTML = "";
+
+    Gameboard.getBoard().forEach((mark, index) => {
+      const cellBtn = document.createElement("button");
+
+      cellBtn.dataset.index = index;
+      cellBtn.textContent = mark;
+      cellBtn.classList.add("cell-btn");
+
+      boardDiv.appendChild(cellBtn);
+    });
+
+    statusDiv.textContent = `${GameController.getStatus()}`;
+  };
+
+  render();
+
+  boardDiv.addEventListener("click", (e) => {
+    const index = e.target.dataset.index;
+    if (index === undefined) return;
+
+    GameController.playRound(Number(index));
+    render();
+  });
+
+  restartBtn.addEventListener("click", (e) => {
+    GameController.resetGame();
+    render();
+  });
 })();
